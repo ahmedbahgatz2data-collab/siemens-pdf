@@ -22,7 +22,7 @@ jobs:
         run: pip install selenium pyinstaller
 
       - name: Build exe
-        run: pyinstaller --onefile --noconsole --name WebToPDF web_to_pdf_gui.py
+        run: pyinstaller --onefile --noconsole --name WebToPDF --collect-all selenium --hidden-import selenium.webdriver.chrome.webdriver web_to_pdf_gui.py
 
       - name: Upload build artifact
         uses: actions/upload-artifact@v4
